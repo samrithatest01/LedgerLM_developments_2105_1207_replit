@@ -1,0 +1,257 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0KUsing Neon cloud connection (SSL enabled)
+✅ Email service configured successfully
+   SMTP: customer@ledgerlm.ai via smtpout.secureserver.net:465
+✅ Anaplan service initialized
+   Workspace: 8a868cdc7e5feca9017e8e4afdd57430
+   Model: BE462879B50444F498A0DA70F40FABA2
+   Process: 118000000093
+   Target Company: 545511c1-447b-42bc-8120-ccc7b2608699
+🔧 Creating scheduler_config table...
+✅ scheduler_config table already exists
+🔧 Running domain enhancements migration...
+✅ Added company_id column to domains table
+✅ Added user_quota column to domains table
+✅ Removed global unique constraint on domain_users.email
+✅ Created composite unique index on domain_users(domain_id, email)
+✅ Created domain_scheduler_config table
+✅ Created index on domain_scheduler_config.domain_id
+✅ Backfilled company_id for existing domains
+✨ Domain enhancements migration completed successfully!
+🔧 Running kiosk tables migration...
+✅ Created kiosk_faq_documents table
+✅ Created kiosk_chats table
+✅ Created kiosk_messages table
+✅ Kiosk tables migration completed successfully
+Running migration: add-billing-type-column
+billing_type column already exists, skipping
+Adding unique constraint for domain_id + billing_type...
+Unique constraint added successfully
+Running migration: create-kiosk-faq-entries
+kiosk_faq_entries table already exists, skipping
+🔧 Adding Anaplan credentials columns to domain_scheduler_config...
+✅ Added anaplan_username column
+✅ Added anaplan_password column
+✨ Anaplan credentials migration completed successfully!
+🔧 Creating domain_api_connectors table...
+✅ Created domain_api_connectors table
+✅ Created index on domain_api_connectors.domain_id
+✅ Created index on domain_api_connectors.connector_type
+✅ Created index on domain_api_connectors.enabled
+✨ domain_api_connectors table created successfully!
+🔧 Adding scheduling columns to domain_api_connectors...
+✅ Scheduling columns already exist
+✅ blob_prefix column ensured on domain_api_connectors
+🔧 Creating azure_blob_file_registry table...
+✅ Created azure_blob_file_registry table
+✅ Created index on azure_blob_file_registry.connector_id
+✅ Created unique index on (connector_id, blob_name)
+✨ azure_blob_file_registry migration completed!
+🔧 Removing single-connector-per-domain constraint from domain_api_connectors...
+✅ Dropped UNIQUE(domain_id, connector_type) — multiple connectors of same type now allowed
+🔧 Adding connector_preferences column to user_settings...
+✅ Added connector_preferences column
+✨ Connector preferences migration completed successfully!
+🔧 Adding cube_id columns to enterprise chunks and embeddings tables...
+✅ Added cube_id column to enterprise_document_chunks
+✅ Added cube_id column to enterprise_document_embeddings
+✅ Created index on enterprise_document_chunks.cube_id
+✅ Created index on enterprise_document_embeddings.cube_id
+✨ Cube ID columns migration completed!
+🔧 Adding target_cube_id column to domain_scheduler_config...
+✅ target_cube_id column already exists
+✨ Target cube migration completed!
+🔧 Running cube_metadata migration...
+✅ Created cube_metadata table
+✅ Created cube_metadata indexes
+🔧 Running semantic SQL tables migration...
+✅ Created cube_cost_categories table
+✅ Created cube_dimensions table
+✅ Created cube_fact_data table
+✅ Created indexes
+✅ Created cube_query_jobs table
+✅ Created cube_column_mappings table
+✨ Semantic SQL migration completed successfully!
+🔧 Running schema configuration tables migration...
+✅ Created cube_column_config table
+✅ Created cube_column_config indexes
+✅ Created domain_hierarchy_config table
+✅ Created domain_hierarchy_config indexes
+✅ Created cube_schema_versions table
+✅ Created cube_schema_versions indexes
+✅ Schema configuration tables migration completed successfully
+🔧 Creating cube_ingestion_jobs table...
+✅ Created cube_ingestion_jobs table
+✅ Created cube_ingestion_jobs indexes
+✨ Ingestion jobs migration completed!
+🔧 Creating business logic tables for semantic SQL...
+✅ Created cube_business_terms table
+✅ Created cube_calculation_rules table
+✅ Created cube_query_patterns table
+✅ Created cube_filter_rules table
+✅ Created cube_column_values table
+✨ Business logic tables migration completed successfully!
+🔧 Adding SSO columns to domains table...
+✅ SSO columns added to domains table
+✨ SSO columns migration completed!
+🔧 Adding SSO group columns to domains table...
+✅ SSO group columns added to domains table
+🔧 Adding email config columns to domains table...
+✅ Email config columns added to domains table
+✨ Email config migration completed!
+🔧 Adding AI config columns to domains table...
+✅ AI config columns added to domains table
+🔧 Adding embedding_3072 column to document_embeddings...
+✅ embedding_3072 added to document_embeddings
+🔧 Adding embedding_3072 column to enterprise_document_embeddings...
+✅ embedding_3072 added to enterprise_document_embeddings
+✨ AI config migration completed!
+Companies already exist, skipping seed
+🌱 Seeding board templates...
+✨ Board templates seeded
+🌱 Seeding domains...
+✅ ledgerlm.ai domain already exists
+✅ nemko.com domain already exists
+✅ in.bosch.com domain already exists
+✨ Domains seeded
+🌱 Checking Bosch business logic seeding...
+🔧 Seeding business logic for cube: Testing_Bosch
+✅ Cube Testing_Bosch: 27 terms, 23 calculations, 23 filters, 38 patterns, 0 column values
+✨ Bosch business logic seeding complete
+🔧 Fixing company memberships...
+✅ Matasma company already exists
+✅ Company membership already exists for rahitha@matasma.com
+✅ User settings already exist for rahitha@matasma.com
+✅ Company membership already exists for customer@ledgerlm.ai
+✅ User settings already exist for customer@ledgerlm.ai
+✨ Company memberships fixed successfully!
+10:36:55 AM [express] serving on port 5000
+Starting Python backend on port 8000...
+Python backend started successfully
+
+🔄 Starting multi-tenant Anaplan schedulers...
+
+⏸️  Anaplan automation scheduler is disabled
+   Enable it from Admin > Enterprise Data page
+   ✅ 99f53a2a-5247-4776-83ad-4d0dd7fbdae0: 16:53 Asia/Kolkata
+
+✅ Started 1 domain scheduler(s)
+
+Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+[Python Backend] INFO:     Started server process [169]
+[Python Backend] INFO:     Waiting for application startup.
+INFO:main:🔧 Running startup calculation validation...
+[Python Backend] INFO:main:📊 Found 1,029,734 rows of fact data
+[Python Backend] INFO:main:✅ 0 calculation rules registered
+[Python Backend] INFO:services.semantic_sql_service:Matched calculation by trigger 'budget avg capacity by entity': Budget Per Avg Capacity Entity
+INFO:main:   ✓ 'budget avg capacity by entity' → Budget Per Avg Capacity Entity
+[Python Backend] INFO:services.semantic_sql_service:Matched calculation by trigger 'billing utilization': Billing Utilization
+[Python Backend] INFO:main:   ✓ 'billing utilization by entity' → Billing Utilization
+[Python Backend] INFO:services.semantic_sql_service:Matched calculation by trigger 'ctg adjustment': CTG Adjustment
+[Python Backend] INFO:main:   ✓ 'ctg adjustment' → CTG Adjustment
+INFO:main:✨ Startup validation complete - system ready for automatic queries
+[Python Backend] INFO:     Application startup complete.
+[Python Backend] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+
+⏰ SCHEDULED SYNC for domain 99f53a2a-5247-4776-83ad-4d0dd7fbdae0 (16:53 Asia/Kolkata)
+
+[AZURE-SYNC] Running scheduled sync for 8 Azure Blob connector(s)
+Decryption failed, returning original value
+✅ Azure Blob connector initialised (Shared Key) for domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0
+   Account: sargledgeraccount
+   Container: ledgecontainer
+[AZURE-SYNC] Starting sync for connector "Testing 01 — Azure Blob" (domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0)
+[AZURE-SYNC] Mode: RAG document processing
+[AZURE-SYNC] Folder prefix filter: "LedgerLM/2025/"
+[AZURE-SYNC] Registry loaded: 0 previously ingested file(s)
+Failed to list blobs with metadata: Server failed to authenticate the request. Make sure the value of Authorization header is formed correctly including the signature.
+RequestId:f833051c-401e-003b-0513-d3cc38000000
+Time:2026-04-23T11:23:03.6374188Z
+[AZURE-SYNC] Found 0 blob(s) in Azure container (prefix: "LedgerLM/2025/")
+[AZURE-SYNC] Done — New/Updated: 0, Skipped (unchanged): 0, Failed: 0
+✅ Azure Blob connector initialised (Azure AD) for domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0
+   Account: sargledgeraccount
+   Container: ledgecontainer
+[AZURE-SYNC] Starting sync for connector "Testing Azure AD — Azure Blob" (domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0)
+[AZURE-SYNC] Mode: RAG document processing
+[AZURE-SYNC] Folder prefix filter: "LedgerLM/2025/"
+[AZURE-SYNC] Registry loaded: 0 previously ingested file(s)
+Failed to list blobs with metadata: unauthorized_client: Error(s): 700016 - Timestamp: 2026-04-23 11:23:04Z - Description: AADSTS700016: Application with identifier '7fd333ec-354c-4294-a47a-dd6bbgr' was not found in the directory 'Bosch Group'. This can happen if the application has not been installed by the administrator of the tenant or consented to by any user in the tenant. You may have sent your authentication request to the wrong tenant. Trace ID: 5d7c437d-8c8f-4e02-a502-7a2578a80a00 Correlation ID: 6b559d79-c600-4283-9812-09262e40cd6f Timestamp: 2026-04-23 11:23:04Z - Correlation ID: 6b559d79-c600-4283-9812-09262e40cd6f - Trace ID: 5d7c437d-8c8f-4e02-a502-7a2578a80a00
+[AZURE-SYNC] Found 0 blob(s) in Azure container (prefix: "LedgerLM/2025/")
+[AZURE-SYNC] Done — New/Updated: 0, Skipped (unchanged): 0, Failed: 0
+Decryption failed, returning original value
+✅ Azure Blob connector initialised (Shared Key) for domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0
+   Account: sargledgeraccount
+   Container: ledgecontainer
+[AZURE-SYNC] Starting sync for connector "Testing Azure — Azure Blob" (domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0)
+[AZURE-SYNC] Mode: RAG document processing
+[AZURE-SYNC] Folder prefix filter: "LedgerLM/2025/"
+[AZURE-SYNC] Registry loaded: 0 previously ingested file(s)
+Failed to list blobs with metadata: Server failed to authenticate the request. Make sure the value of Authorization header is formed correctly including the signature.
+RequestId:f83308cf-401e-003b-0513-d3cc38000000
+Time:2026-04-23T11:23:05.9416245Z
+[AZURE-SYNC] Found 0 blob(s) in Azure container (prefix: "LedgerLM/2025/")
+[AZURE-SYNC] Done — New/Updated: 0, Skipped (unchanged): 0, Failed: 0
+Decryption failed, returning original value
+✅ Azure Blob connector initialised (SAS) for domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0
+   Account: sargledgeraccount
+   Container: ledgecontainer
+[AZURE-SYNC] Starting sync for connector "Testing — Azure Blob" (domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0)
+[AZURE-SYNC] Mode: RAG document processing
+[AZURE-SYNC] Folder prefix filter: "LedgerLM/2025/"
+[AZURE-SYNC] Registry loaded: 0 previously ingested file(s)
+Failed to list blobs with metadata: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+RequestId:f8330aa6-401e-003b-0413-d3cc38000000
+Time:2026-04-23T11:23:07.0380810Z
+[AZURE-SYNC] Found 0 blob(s) in Azure container (prefix: "LedgerLM/2025/")
+[AZURE-SYNC] Done — New/Updated: 0, Skipped (unchanged): 0, Failed: 0
+✅ Azure Blob connector initialised (Azure AD) for domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0
+   Account: sargledgeraccount
+   Container: ledgecontainer
+[AZURE-SYNC] Starting sync for connector "Testing_Bosch — Azure Blob" (domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0)
+[AZURE-SYNC] Mode: RAG document processing
+[AZURE-SYNC] Folder prefix filter: "LedgerLM/2025/"
+[AZURE-SYNC] Registry loaded: 0 previously ingested file(s)
+Failed to list blobs with metadata: unauthorized_client: Error(s): 700016 - Timestamp: 2026-04-23 11:23:08Z - Description: AADSTS700016: Application with identifier '7fd333ec-354c-4294-a47a-dd6bbgr' was not found in the directory 'Bosch Group'. This can happen if the application has not been installed by the administrator of the tenant or consented to by any user in the tenant. You may have sent your authentication request to the wrong tenant. Trace ID: 5eaeb57b-7ad0-40f2-9c8d-b1eee14e1400 Correlation ID: bad79d97-6d94-47f9-bf53-ce66d3dc38ed Timestamp: 2026-04-23 11:23:08Z - Correlation ID: bad79d97-6d94-47f9-bf53-ce66d3dc38ed - Trace ID: 5eaeb57b-7ad0-40f2-9c8d-b1eee14e1400
+[AZURE-SYNC] Found 0 blob(s) in Azure container (prefix: "LedgerLM/2025/")
+[AZURE-SYNC] Done — New/Updated: 0, Skipped (unchanged): 0, Failed: 0
+✅ Azure Blob connector initialised (Azure AD) for domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0
+   Account: sargledgeraccount
+   Container: ledgecontainer
+[AZURE-SYNC] Starting sync for connector "ss — Azure Blob" (domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0)
+[AZURE-SYNC] Mode: RAG document processing
+[AZURE-SYNC] Folder prefix filter: "LedgerLM/2025/"
+[AZURE-SYNC] Registry loaded: 0 previously ingested file(s)
+Failed to list blobs with metadata: unauthorized_client: Error(s): 700016 - Timestamp: 2026-04-23 11:23:09Z - Description: AADSTS700016: Application with identifier '7fd333ec-354c-4294-a47a-dd6bbgr\986c92b' was not found in the directory 'Bosch Group'. This can happen if the application has not been installed by the administrator of the tenant or consented to by any user in the tenant. You may have sent your authentication request to the wrong tenant. Trace ID: 1ede4820-6406-4add-a007-f015bf6c6900 Correlation ID: 8b589a5b-f45f-4dd7-8737-02573935d756 Timestamp: 2026-04-23 11:23:09Z - Correlation ID: 8b589a5b-f45f-4dd7-8737-02573935d756 - Trace ID: 1ede4820-6406-4add-a007-f015bf6c6900
+[AZURE-SYNC] Found 0 blob(s) in Azure container (prefix: "LedgerLM/2025/")
+[AZURE-SYNC] Done — New/Updated: 0, Skipped (unchanged): 0, Failed: 0
+Decryption failed, returning original value
+✅ Azure Blob connector initialised (Shared Key) for domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0
+   Account: sargledgeraccount
+   Container: ledgecontainer
+[AZURE-SYNC] Starting sync for connector "test — Azure Blob" (domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0)
+[AZURE-SYNC] Mode: RAG document processing
+[AZURE-SYNC] Folder prefix filter: "LedgerLM/2025/"
+[AZURE-SYNC] Registry loaded: 0 previously ingested file(s)
+Failed to list blobs with metadata: Server failed to authenticate the request. Make sure the value of Authorization header is formed correctly including the signature.
+RequestId:f8330f61-401e-003b-4213-d3cc38000000
+Time:2026-04-23T11:23:10.2273511Z
+[AZURE-SYNC] Found 0 blob(s) in Azure container (prefix: "LedgerLM/2025/")
+[AZURE-SYNC] Done — New/Updated: 0, Skipped (unchanged): 0, Failed: 0
+✅ Azure Blob connector initialised (Azure AD) for domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0
+   Account: sargledgeraccount
+   Container: ledgecontainer
+[AZURE-SYNC] Starting sync for connector "testing — Azure Blob" (domain: 99f53a2a-5247-4776-83ad-4d0dd7fbdae0)
+[AZURE-SYNC] Mode: RAG document processing
+[AZURE-SYNC] Folder prefix filter: "LedgerLM/2025/"
+[AZURE-SYNC] Registry loaded: 0 previously ingested file(s)
+Failed to list blobs with metadata: unauthorized_client: Error(s): 700016 - Timestamp: 2026-04-23 11:23:11Z - Description: AADSTS700016: Application with identifier '7fd333ec-354c-4294-a47a-dd6bbgr' was not found in the directory 'Bosch Group'. This can happen if the application has not been installed by the administrator of the tenant or consented to by any user in the tenant. You may have sent your authentication request to the wrong tenant. Trace ID: 8c8acaa9-b7e2-4a58-a68c-908678640d00 Correlation ID: a5b62ec0-15d3-4cb3-a8db-e6e648cb51cf Timestamp: 2026-04-23 11:23:11Z - Correlation ID: a5b62ec0-15d3-4cb3-a8db-e6e648cb51cf - Trace ID: 8c8acaa9-b7e2-4a58-a68c-908678640d00
+[AZURE-SYNC] Found 0 blob(s) in Azure container (prefix: "LedgerLM/2025/")
+[AZURE-SYNC] Done — New/Updated: 0, Skipped (unchanged): 0, Failed: 0
